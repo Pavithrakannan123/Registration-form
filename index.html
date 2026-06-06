@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+
+</head>
+    <link rel="stylesheet" href="style.css">
+
+<body>
+
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <form>
+        <label>Name</label>
+        <input type="text" id="name">
+        <span id="nameError" class="error"></span>
+
+        <label>Email</label>
+        <input type="text" id="email">
+        <span id="emailError" class="error"></span>
+
+        <label>Password</label>
+        <input type="password" id="password">
+        <span id="passwordError" class="error"></span>
+        <br><br>
+
+        <button type="submit" id="submitBtn" disabled>
+            Submit
+        </button>
+    </form>
+</div>
+
+<script>
+
+const nameField = document.getElementById("name");
+const emailField = document.getElementById("email");
+const passwordField = document.getElementById("password");
+const submitBtn = document.getElementById("submitBtn");
+
+function validateForm(){
+
+    let valid = true;
+    
+    if(nameField.value.trim() === ""){
+        document.getElementById("nameError").innerHTML =
+        "Name is required";
+        valid = false;
+    }
+    else{
+        document.getElementById("nameError").innerHTML = "";
+    }
+
+    
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if(!emailField.value.match(emailPattern)){
+        document.getElementById("emailError").innerHTML =
+        "Enter a valid email";
+        valid = false;
+    }
+    else{
+        document.getElementById("emailError").innerHTML = "";
+    }
+
+    if(passwordField.value.length < 6){
+        document.getElementById("passwordError").innerHTML =
+        "Password must be at least 6 characters";
+        valid = false;
+    }
+    else{
+        document.getElementById("passwordError").innerHTML = "";
+    }
+
+    submitBtn.disabled = !valid;
+}
+
+nameField.addEventListener("input", validateForm);
+emailField.addEventListener("input", validateForm);
+passwordField.addEventListener("input", validateForm);
+
+</script>
+
+</body>
+</html>

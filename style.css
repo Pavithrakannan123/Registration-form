@@ -1,0 +1,46 @@
+
+    body
+    {
+        font-family: Arial, sans-serif;
+        background-color: honeydew;
+    }
+     
+    
+
+    .container{
+        width: 400px;
+        margin: 80px auto;
+        padding: 20px;
+        background-color: lightgrey;
+        border-radius: 10px;
+        box-shadow: 0 0 10px cornsilk;
+    }
+
+    h2{
+        text-align: center;
+    }
+
+    label{
+        display: block;
+        margin-top: 20px;
+    }
+
+    input{
+        width: 90%;
+        padding: 10px;
+        margin-top: 8px;
+    }
+
+    .error{
+        color: darkred;
+        font-size: 30px;
+    }
+
+    #submitBtn{
+    background-color: lightsteelblue;
+    width: 100px;
+    padding: 10px;
+    display: block;
+    margin: 15px auto;
+}
+
